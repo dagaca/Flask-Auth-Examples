@@ -1,3 +1,4 @@
+import os
 """
 Initializes the Flask application with all modules.
 """
@@ -7,7 +8,7 @@ from database.database import setup_database, db
 from app.rate_limiter import setup_rate_limiter
 
 app = Flask(__name__)
-app.secret_key = "YOUR_FLASK_SECRET_KEY"  # For session usage in OAuth
+app.secret_key = os.environ['SECRET_KEY']  # For session usage in OAuth
 
 # Swagger Configuration
 app.config['SWAGGER'] = {
